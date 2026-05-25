@@ -25,6 +25,9 @@ class UserController extends Controller
             'password' => 'required',
         ]);
 
+
+        Sleep(5); // Simulate processing delay
+
         $user = User::where('email', $request->email)->first();
         
         if (!$user || !Hash::check($request->password, $user->password)) {
